@@ -159,12 +159,21 @@ dropped case (`prepare <new-run-dir> --replay <case-id>`) before calling it a
 regression. Record the skill hash, reviewer settings, and CLI pin for upgrade
 comparisons.
 
+**Held-out challenge:** `case-37` through `case-41` are known misses on five
+pinned PR revisions, held out locally from rule writing. They are not a
+population estimate or part of the quarterly fresh batch. Keep them out of
+rule writing and run them only by explicit case ID (or `--replay` for one
+case); neither `--quick` nor `--full` includes them. Scores report them as a
+separate `held-out` group. Each case must have at least one rubric, and all
+rubrics on that head must match for a catch. Record a `fixCommit` only when
+verified; held-out cases without a verified fix can still be scored.
+
 ## Tune from production misses
 
 Each case pins one commit. Each trial reviews that commit in isolation,
-even if the PR had multiple review rounds. A follow-up will pair must-find
-cases with cases at their fix commits, where the fixed issue must not be
-raised again.
+even if the PR had multiple review rounds. When a fix commit is verified,
+a follow-up will pair the must-find case with a case at that commit, where
+the fixed issue must not be raised again.
 
 1. Start with a bug a maintainer flagged that `/review` missed, or a comment a
    maintainer explicitly called wrong. Declined or resolved is not enough.
